@@ -30,7 +30,6 @@ public class MainActivity extends AppCompatActivity {
         textViewDifficulty = findViewById(R.id.textViewDifficulty);
         buttonRegister = findViewById(R.id.buttonRegister);
 
-        // Заполняем Spinner
         String[] courses = {"1 курс", "2 курс", "3 курс", "4 курс"};
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
                 android.R.layout.simple_spinner_item, courses);
@@ -52,7 +51,13 @@ public class MainActivity extends AppCompatActivity {
 
         buttonRegister.setOnClickListener(view -> {
             String fio = editTextFIO.getText().toString();
-            String gender = ((RadioButton)findViewById(radioGroupGender.getCheckedRadioButtonId())).getText().toString();
+
+            int selectedId = radioGroupGender.getCheckedRadioButtonId();
+            String gender = "Не выбран";
+            if (selectedId != -1) {
+                gender = ((RadioButton)findViewById(selectedId)).getText().toString();
+            }
+
             String course = spinnerCourse.getSelectedItem().toString();
             int difficulty = seekBarDifficulty.getProgress() + 1;
             int day = calendar.get(Calendar.DAY_OF_MONTH);
@@ -67,11 +72,11 @@ public class MainActivity extends AppCompatActivity {
                     "\nСложность: " + difficulty +
                     "\nДата рождения: " + day + "." + month + "." + year +
                     "\nЗнак зодиака: " + zodiacSign;
+
             textViewOutput.setText(output);
         });
     }
-
-    private String getZodiacSign(int day, int month) {
+   private String getZodiacSign(int day, int month) {
         if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return "Овен";
         if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return "Телец";
         if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return "Близнецы";
